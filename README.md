@@ -24,6 +24,17 @@ start, but USB keeps resetting and there is no network. The device tree file in 
 | Hardware clock | not found; the time comes from the network |
 | Video decoding, remote control, sleep | not tested |
 
+## Used as a NAS
+
+This is what we use the box for: a small home NAS with a 10 TB USB 3 hard disk (ext4), in use since the end of December 2026. The system runs
+from the internal storage.
+
+- **NFS** to a Proxmox server, for Jellyfin: 99 MB/s reading and 108 MB/s writing, close to the limit of gigabit Ethernet
+- **DLNA** with minidlna, for VLC on an Apple TV
+- About 3 TB copied to the disk so far without disk or USB errors, and around 40 °C under load
+
+It is a single disk without redundancy, so keep a copy of anything you cannot download again.
+
 ## Installing on an SD card
 
 Android on the internal storage is left alone.

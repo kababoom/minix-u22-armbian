@@ -1,0 +1,41 @@
+// SPDX-License-Identifier: (GPL-2.0+ OR MIT)
+/*
+ * MINIX NEO U22-XJ (Amlogic S922X), as an overlay on meson-g12b-gtking.dtb.
+ * GPIO numbers are lines of the main bank: GPIOZ_0 = 0, GPIOH_0 = 16.
+ */
+/dts-v1/;
+/plugin/;
+
+&{/} {
+	model = "MINIX NEO U22-XJ";
+
+	/* 3840 MiB. The GT-King file says 1 GiB. */
+	memory@0 {
+		reg = <0x0 0x0 0x0 0xf0000000>;
+	};
+
+	/* Uses SPDIF out on GPIOH_4, which is the USB hub reset on this box. */
+	sound {
+		status = "disabled";
+	};
+};
+
+&spdifout_a {
+	status = "disabled";
+};
+
+/* GPIOH_4: reset of the on-board Genesys USB hub. Low = hub off. */
+&gpio {
+	usb-hub-hog {
+		gpio-hog;
+		gpios = <20 0>;
+		output-high;
+		line-name = "usb-hub-reset";
+	};
+};
+
+/* GPIOH_5. The GT-King file ends up on GPIOZ_7, an Ethernet data line here. */
+&usb_pwr_en {
+	gpio = <&gpio 21 0>;
+	regulator-always-on;
+};
